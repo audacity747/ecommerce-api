@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store Admin</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="favicon.svg" alt="" width="32" height="32"> Store Admin</div>
+    <form id="loginForm">
+      <input id="email" type="email" placeholder="Admin email" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <button class="primary">Log in</button>
+    </form>
+    <button id="logout" class="secondary" hidden>Log out</button>
+  </header>
+
+  <p id="message" role="status"></p>
+
+  <main class="admin" id="panel" hidden>
+    <section class="card">
+      <h2>Add a product</h2>
+      <form id="addForm">
+        <input name="name" placeholder="Name" required>
+        <input name="description" placeholder="Description">
+        <input name="price" type="number" min="0" step="0.01" placeholder="Price in ₹" required>
+        <input name="stock" type="number" min="0" placeholder="Stock" required>
+        <input name="category" placeholder="Category">
+        <button class="primary">Add product</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Your products</h2>
+      <div id="list"></div>
+      <div class="pager">
+        <button id="prev" class="secondary">Previous</button>
+        <span id="pageInfo"></span>
+        <button id="next" class="secondary">Next</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

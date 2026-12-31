@@ -55,3 +55,12 @@ aside { position: sticky; top: 16px; }
   main { grid-template-columns: 1fr; }
   aside { position: static; }
 }
+
+main.admin { grid-template-columns: 1fr; }
+.edit-row { display: grid; grid-template-columns: 1fr 120px 96px auto auto; gap: 8px; padding: 8px 0; }
+.edit-row input { min-width: 0; }
+.pager { display: flex; gap: 12px; align-items: center; margin-top: 16px; }
+
+@media (max-width: 600px) {
+  .edit-row { grid-template-columns: 1fr 1fr; }
+}

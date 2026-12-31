@@ -4,15 +4,13 @@ const mongoose = require('mongoose');
 
 const app = express();
 app.use(express.json());
-app.use(express.static('public'));
+app.use(express.static('public'));   // used locally; Vercel serves public/ itself
+
 app.use('/products', require('./routes/products'));
 app.use('/auth', require('./routes/auth'));
 app.use('/cart', require('./routes/cart'));
 app.use('/orders', require('./routes/orders'));
 
-app.get('/', (req, res) => {
-  res.json({ message: 'E-commerce API is running' });
-});
 // Runs when any route fails
 app.use((err, req, res, next) => {
   const badInput = err.name === 'ValidationError' || err.name === 'CastError';
@@ -23,10 +21,10 @@ app.use((err, req, res, next) => {
 });
 
 mongoose.connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log('Connected to MongoDB');
-    app.listen(process.env.PORT, () => {
-      console.log(`Server on http://localhost:${process.env.PORT}`);
-    });
-  })
+  .then(() => console.log('Connected to MongoDB'))
   .catch((err) => console.error('Connection failed:', err.message));
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Server on http://localhost:${PORT}`));
+
+module.exports = app;
