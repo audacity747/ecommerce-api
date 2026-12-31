@@ -4,9 +4,18 @@ const mongoose = require('mongoose');
 
 const app = express();
 app.use(express.json());
+app.use('/products', require('./routes/products'));
 
 app.get('/', (req, res) => {
   res.json({ message: 'E-commerce API is running' });
+});
+// Runs when any route fails
+app.use((err, req, res, next) => {
+  const badInput = err.name === 'ValidationError' || err.name === 'CastError';
+  if (!badInput) console.error(err);
+  res.status(badInput ? 400 : 500).json({
+    error: badInput ? err.message : 'Something went wrong',
+  });
 });
 
 mongoose.connect(process.env.MONGO_URI)
