@@ -5,6 +5,7 @@ const mongoose = require('mongoose');
 const app = express();
 app.use(express.json());
 app.use(express.static('public'));   // used locally; Vercel serves public/ itself
+app.get('/', (req, res) => res.redirect('/index.html'));
 
 app.use('/products', require('./routes/products'));
 app.use('/auth', require('./routes/auth'));
