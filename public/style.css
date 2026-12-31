@@ -1,0 +1,57 @@
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --text: #1d211f;
+  --muted: #5c635f;
+  --line: #dcdad2;
+  --accent: #1f5c43;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 Figtree, system-ui, sans-serif; }
+h1 { font-size: 28px; margin: 0; }
+h2 { font-size: 20px; margin: 0 0 12px; }
+
+header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 16px 24px; background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; }
+form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+input, button { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); }
+input { background: var(--surface); }
+button { cursor: pointer; font-weight: 600; background: var(--surface); color: var(--text); }
+button.secondary:hover { border-color: var(--text); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover { background: #174733; }
+button.link { border: none; background: none; color: var(--accent); }
+button.link:hover { text-decoration: underline; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+#message { max-width: 1120px; margin: 16px auto 0; padding: 0 24px; min-height: 24px; font-weight: 600; }
+
+main {
+  display: grid; grid-template-columns: 1fr 320px; gap: 32px; align-items: start;
+  max-width: 1120px; margin: auto; padding: 16px 24px 48px;
+}
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+#products { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+
+.card, aside { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.card { display: flex; flex-direction: column; gap: 4px; }
+.card h3 { margin: 0; font-size: 16px; }
+.price { font-size: 20px; font-weight: 700; }
+.muted { color: var(--muted); margin: 0; }
+.card button { margin-top: auto; }
+
+aside { position: sticky; top: 16px; }
+.line { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.total { display: flex; justify-content: space-between; font-weight: 700; }
+#checkout { width: 100%; }
+
+@media (max-width: 760px) {
+  main { grid-template-columns: 1fr; }
+  aside { position: static; }
+}

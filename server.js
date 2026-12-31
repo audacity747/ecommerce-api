@@ -4,6 +4,7 @@ const mongoose = require('mongoose');
 
 const app = express();
 app.use(express.json());
+app.use(express.static('public'));
 app.use('/products', require('./routes/products'));
 app.use('/auth', require('./routes/auth'));
 app.use('/cart', require('./routes/cart'));
