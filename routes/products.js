@@ -1,10 +1,11 @@
 const express = require('express');
 const Product = require('../models/Product');
+const { requireLogin, requireAdmin } = require('../middleware/auth');
 
 const router = express.Router();
 
 // Add a product
-router.post('/', async (req, res) => {
+router.post('/', requireLogin, requireAdmin, async (req, res) => {
   const product = await Product.create(req.body);
   res.status(201).json(product);
 });
@@ -23,7 +24,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // Edit a product
-router.patch('/:id', async (req, res) => {
+router.patch('/:id', requireLogin, requireAdmin, async (req, res) => {
   const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
     returnDocument: 'after', // send back the updated version
     runValidators: true,     // still apply the model's rules
@@ -33,7 +34,7 @@ router.patch('/:id', async (req, res) => {
 });
 
 // Delete a product
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', requireLogin, requireAdmin, async (req, res) => {
   const product = await Product.findByIdAndDelete(req.params.id);
   if (!product) return res.status(404).json({ error: 'Product not found' });
   res.json({ message: 'Product deleted' });
