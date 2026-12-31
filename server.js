@@ -7,6 +7,7 @@ app.use(express.json());
 app.use('/products', require('./routes/products'));
 app.use('/auth', require('./routes/auth'));
 app.use('/cart', require('./routes/cart'));
+app.use('/orders', require('./routes/orders'));
 
 app.get('/', (req, res) => {
   res.json({ message: 'E-commerce API is running' });
